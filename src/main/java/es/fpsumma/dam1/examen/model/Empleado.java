@@ -1,26 +1,25 @@
 package es.fpsumma.dam1.examen.model;
 
 import jakarta.persistence.*;
-import lombok.*;
-import jakarta.persistence.GenerationType;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
 
 import java.util.List;
 
 @Data
-@Entity
 @AllArgsConstructor
-@RequiredArgsConstructor
-@Builder
+@NoArgsConstructor
+@Entity
 @Table(name = "empleados")
 public class Empleado {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
-    private Long idEmpleado;
+    private Long id;
     @Column(nullable = false)
     private String nombre;
-    @Column(unique = true, nullable = false)
+    @Column(nullable = false, unique = true)
     private String email;
     @OneToMany(mappedBy = "empleado")
-    private List<Tarea> tareas;
+    List<Tarea> tareas;
 }

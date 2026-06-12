@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
     <title>Listado de tareas</title>
@@ -232,8 +232,8 @@
             </thead>
 
             <tbody>
-            <tr>
-                <td>Preparar presentación del proyecto</td>
+            <tr th:each="tarea : ${tareas}">
+                <td th:text="${tareas.titulo">Preparar presentación del proyecto</td>
                 <td>
                     <span class="badge badge-warning">PENDIENTE</span>
                 </td>
